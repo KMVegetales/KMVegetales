@@ -386,7 +386,9 @@
     }
 
     function guardarPedidoEnHistorial(nombreCliente, direccionCliente, fechaTexto) {
-      const itemsArr = Object.values(carrito);
+      const itemsArr = Object.values(carrito).sort((a, b) =>
+        a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' })
+      );
       if (itemsArr.length === 0) return;
       try {
         const registro = {
@@ -985,7 +987,9 @@
       const { direccion, fechaTextoWp, nombreArchivoPDF } = obtenerDatosPedido();
       guardarDatosCliente();
       guardarPedidoEnHistorial(nombre, direccion, fechaTextoWp);
-      const itemsArr = Object.values(carrito);
+      const itemsArr = Object.values(carrito).sort((a, b) =>
+        a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' })
+      );
       
       const columnaIzquierda = itemsArr.slice(0, 18);
       const columnaDerecha = itemsArr.slice(18, 36);
